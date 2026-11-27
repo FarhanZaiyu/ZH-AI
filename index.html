@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="ZH AI — Your intelligent AI assistant.">
+  <title>ZH AI — Intelligent Assistant</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ZH</div>
+        <div><strong>ZH AI</strong><small>INTELLIGENT ASSISTANT</small></div>
+        <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat</button>
+      <div class="side-label">RECENT CHATS</div>
+      <div id="historyList" class="history-list"><div class="empty-history">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-dot"></span><div><b>ZH AI</b><small>Personal workspace</small></div></div>
+        <div class="side-note">Your ideas. Multiple AI models.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="mobile-brand"><span class="mini-mark">ZH</span> ZH AI</div>
+        <div class="top-spacer"></div>
+        <label class="model-wrap">
+          <span class="model-caption">MODEL</span>
+          <select id="modelSelect" aria-label="Choose AI model">
+            <option value="claude">Claude</option>
+            <option value="openai">ChatGPT</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-emblem">ZH</div>
+          <p class="eyebrow">WELCOME TO YOUR AI WORKSPACE</p>
+          <h1>What can I help<br><span>you with today?</span></h1>
+          <p class="welcome-copy">Think, create, learn and build — all in one place.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me create a professional website step by step."><span>⌘</span><b>Build a website</b><small>Plan and write code</small></button>
+            <button class="suggestion" data-prompt="Explain a difficult topic in simple Tamil with examples."><span>✧</span><b>Learn something</b><small>Simple explanations</small></button>
+            <button class="suggestion" data-prompt="Give me five creative business ideas with a simple action plan."><span>◇</span><b>Explore ideas</b><small>Brainstorm and plan</small></button>
+            <button class="suggestion" data-prompt="Help me write a clear and professional email."><span>✎</span><b>Write something</b><small>Emails and documents</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="promptInput" rows="1" placeholder="Message ZH AI..." aria-label="Message ZH AI"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint"><span class="sparkle">✦</span> AI can make mistakes. Check important information.</div>
+            <button id="sendBtn" class="send-btn" aria-label="Send message">↑</button>
+          </div>
+        </div>
+        <p class="footer-note">ZH AI · Multiple models, one workspace</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="backdrop"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
